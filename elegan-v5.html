@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegan — Dizel Generatorlar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06101e;
+  --bg2:#091526;
+  --bg3:#0d1c34;
+  --bg4:#112240;
+  --blue:#1a5fb4;
+  --accent:#2563eb;
+  --accent2:#3b82f6;
+  --accent3:#60a5fa;
+  --white:#ffffff;
+  --gray:#7b90ad;
+  --gray2:#b0c4d8;
+  --line:rgba(255,255,255,0.06);
+  --line2:rgba(255,255,255,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* ══ INTRO ══ */
+#intro{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity 0.6s ease,visibility 0.6s;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-logo{
+  font-family:'Syne',sans-serif;font-size:clamp(32px,6vw,72px);
+  font-weight:800;letter-spacing:-2px;color:var(--white);
+  opacity:0;transform:translateY(20px);
+  animation:introIn 0.8s 0.3s ease both;
+}
+.intro-logo em{color:var(--accent3);font-style:normal}
+.intro-line{
+  width:0;height:1px;background:var(--accent);margin:24px auto 0;
+  animation:lineGrow 0.8s 0.9s ease both;
+}
+.intro-sub{
+  text-align:center;font-size:13px;font-weight:400;
+  color:var(--gray);letter-spacing:2px;text-transform:uppercase;
+  opacity:0;animation:introIn 0.6s 1.3s ease both;margin-top:16px;
+}
+@keyframes introIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes lineGrow{from{width:0}to{width:120px}}
+
+/* ══ TOPBAR ══ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:42px;display:flex;align-items:center;padding:0 48px;
+  background:rgba(6,16,30,0.95);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-contacts{
+  display:flex;align-items:center;gap:28px;margin-right:auto;
+}
+.topbar-contacts a{
+  font-size:12px;font-weight:400;color:var(--gray);
+  text-decoration:none;display:flex;align-items:center;gap:7px;
+  transition:color 0.2s;
+}
+.topbar-contacts a:hover{color:var(--white)}
+.topbar-contacts svg{width:12px;height:12px;flex-shrink:0}
+.lang-switcher{display:flex;gap:0;border-left:1px solid var(--line);margin-left:16px}
+.lang-btn{
+  background:none;border:none;color:var(--gray);
+  font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:0 14px;height:42px;cursor:pointer;transition:all 0.2s;
+}
+.lang-btn.on,.lang-btn:hover{color:var(--white)}
+.lang-btn.on{background:rgba(37,99,235,0.15)}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:42px;left:0;right:0;z-index:199;
+  height:70px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;
+  background:rgba(6,16,30,0.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);transition:box-shadow 0.3s;
+}
+nav.scrolled{box-shadow:0 4px 40px rgba(0,0,0,0.5)}
+.logo-wrap{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-svg{height:40px;width:auto}
+.nav-menu{display:flex;align-items:center;list-style:none}
+.nav-menu a{
+  display:flex;align-items:center;height:70px;padding:0 16px;
+  color:var(--gray2);text-decoration:none;
+  font-size:13px;font-weight:400;letter-spacing:0;
+  transition:color 0.2s;position:relative;
+}
+.nav-menu a::after{
+  content:'';position:absolute;bottom:0;left:16px;right:16px;
+  height:2px;background:var(--accent2);
+  transform:scaleX(0);transform-origin:left;transition:transform 0.25s;
+}
+.nav-menu a:hover{color:var(--white)}
+.nav-menu a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  background:var(--accent)!important;color:#fff!important;
+  padding:0 24px!important;margin-left:8px;font-weight:500!important;
+  height:38px!important;align-self:center;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--accent2)!important}
+
+/* ══ HERO ══ */
+#hero{
+  min-height:100vh;padding-top:112px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 5% 50%,rgba(37,99,235,0.12) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 40% at 95% 20%,rgba(37,99,235,0.06) 0%,transparent 60%),
+    var(--bg);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(37,99,235,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(37,99,235,0.04) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,black 20%,transparent 100%);
+}
+.hero-scan{
+  position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,var(--accent2) 40%,var(--accent3) 60%,transparent 100%);
+  animation:scanMove 7s ease-in-out infinite;opacity:0.25;
+}
+@keyframes scanMove{
+  0%{top:0%;opacity:0}5%{opacity:0.25}
+  95%{opacity:0.25}100%{top:100%;opacity:0}
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1320px;margin:0 auto;padding:0 48px;
+  width:100%;
+}
+.hero-label{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:12px;font-weight:400;color:var(--gray2);
+  margin-bottom:32px;
+  opacity:0;animation:fadeUp 0.8s 0.2s both;
+}
+.hero-label-line{width:36px;height:1px;background:var(--accent2);opacity:0.6}
+.live{width:7px;height:7px;background:#4ade80;border-radius:50%;
+  box-shadow:0 0 0 0 rgba(74,222,128,0.5);animation:livePulse 2s infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,0.5)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+.hero-h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(56px,8vw,110px);
+  font-weight:800;line-height:0.9;
+  letter-spacing:-3px;
+  margin-bottom:32px;
+  max-width:900px;
+  opacity:0;animation:fadeUp 0.9s 0.3s both;
+}
+.hero-h1 .solid{color:var(--white);display:block}
+.hero-h1 .outline{
+  display:block;color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,0.18);
+}
+.hero-h1 .colored{display:block;color:var(--white)}
+
+.hero-desc{
+  font-size:17px;line-height:1.72;font-weight:300;
+  color:var(--gray2);max-width:600px;margin-bottom:48px;
+  opacity:0;animation:fadeUp 0.9s 0.4s both;
+}
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.9s 0.5s both;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:#fff;
+  padding:16px 40px;font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:500;letter-spacing:0;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.08));
+}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 12px 36px rgba(37,99,235,0.35)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;color:var(--gray2);
+  padding:15px 40px;font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:400;
+  text-decoration:none;border:1px solid var(--line2);cursor:pointer;
+  transition:all 0.3s;
+}
+.btn-secondary:hover{border-color:rgba(255,255,255,0.25);color:var(--white)}
+
+.hero-stats{
+  display:flex;gap:0;margin-top:72px;padding-top:60px;
+  border-top:1px solid var(--line);
+  opacity:0;animation:fadeUp 0.9s 0.6s both;
+}
+.hstat{padding:0 52px 0 0;margin-right:52px;border-right:1px solid var(--line)}
+.hstat:last-child{border-right:none;padding-right:0;margin-right:0}
+.hstat-num{
+  font-family:'Syne',sans-serif;font-size:54px;font-weight:800;
+  line-height:1;letter-spacing:-3px;color:var(--white);
+}
+.hstat-num em{color:var(--accent3);font-style:normal}
+.hstat-lbl{font-size:13px;font-weight:300;color:var(--gray);margin-top:6px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ══ MARQUEE — Mijozlar logolari ══ */
+.marquee-section{
+  padding:56px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--bg2);overflow:hidden;
+}
+.marquee-label{
+  text-align:center;font-size:11px;font-weight:400;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gray);margin-bottom:36px;
+}
+.marquee-track{overflow:hidden;position:relative}
+.marquee-track::before,.marquee-track::after{
+  content:'';position:absolute;top:0;bottom:0;width:160px;z-index:2;
+}
+.marquee-track::before{left:0;background:linear-gradient(90deg,var(--bg2),transparent)}
+.marquee-track::after{right:0;background:linear-gradient(-90deg,var(--bg2),transparent)}
+.marquee-row{display:flex;gap:0;animation:marqueeScroll 28s linear infinite;white-space:nowrap}
+.marquee-row:hover{animation-play-state:paused}
+.client-logo{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0 48px;height:60px;flex-shrink:0;
+  border-right:1px solid var(--line);
+  font-family:'Syne',sans-serif;font-size:16px;font-weight:700;
+  color:rgba(255,255,255,0.2);letter-spacing:1px;text-transform:uppercase;
+  transition:color 0.3s;
+}
+.client-logo:hover{color:rgba(255,255,255,0.5)}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ══ SECTIONS ══ */
+section{padding:120px 0;position:relative}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.sec-eyebrow{
+  font-size:12px;font-weight:400;letter-spacing:0.3px;color:var(--accent3);
+  display:flex;align-items:center;gap:12px;margin-bottom:16px;
+}
+.sec-eyebrow::before{content:'';width:28px;height:1px;background:var(--accent2);opacity:0.6}
+.sec-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(36px,4.5vw,64px);
+  font-weight:800;line-height:0.92;letter-spacing:-2px;margin-bottom:20px;
+}
+.sec-sub{font-size:16px;font-weight:300;color:var(--gray2);line-height:1.75;max-width:600px}
+.bg2{background:var(--bg2)}
+.bg3{background:var(--bg3)}
+
+/* Scroll reveal */
+.rv{opacity:0;transform:translateY(32px);transition:opacity 0.75s ease,transform 0.75s ease}
+.rv.on{opacity:1;transform:none}
+.rl{opacity:0;transform:translateX(-32px);transition:opacity 0.75s ease,transform 0.75s ease}
+.rl.on{opacity:1;transform:none}
+.rr{opacity:0;transform:translateX(32px);transition:opacity 0.75s ease,transform 0.75s ease}
+.rr.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ══ PRODUCTS ══ */
+#products{}
+.prod-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:24px}
+.filters{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:44px}
+.f{
+  padding:9px 22px;background:transparent;
+  border:1px solid var(--line2);color:var(--gray);
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;
+  cursor:pointer;transition:all 0.2s;
+}
+.f.on,.f:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.pcard{
+  background:var(--bg2);padding:36px 28px;
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:all 0.3s;display:flex;flex-direction:column;
+}
+.pcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent2),transparent);
+  transform:scaleX(0);transition:transform 0.4s;
+}
+.pcard:hover{background:var(--bg3);transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,0.4)}
+.pcard:hover::before{transform:scaleX(1)}
+.pc-cat{
+  font-size:11px;font-weight:400;color:var(--accent3);
+  background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.15);
+  padding:4px 12px;display:inline-block;margin-bottom:28px;align-self:flex-start;
+}
+.pc-cat.green{color:#4ade80;background:rgba(74,222,128,0.08);border-color:rgba(74,222,128,0.15)}
+.pc-icon{width:44px;height:44px;margin-bottom:20px;opacity:0.7}
+.pc-icon svg{width:100%;height:100%}
+.pc-name{
+  font-family:'Syne',sans-serif;font-size:18px;font-weight:700;
+  letter-spacing:-0.5px;margin-bottom:8px;
+}
+.pc-kva{
+  font-family:'Syne',sans-serif;font-size:44px;font-weight:800;
+  color:var(--white);line-height:1;letter-spacing:-2px;margin-bottom:20px;
+}
+.pc-kva small{font-size:16px;color:var(--gray);font-family:'DM Sans',sans-serif;font-weight:300;letter-spacing:0}
+.pc-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:28px;flex:1}
+.pc-list li{font-size:13px;font-weight:300;color:var(--gray2);display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.pc-list li::before{content:'';width:3px;height:3px;background:var(--accent3);border-radius:50%;flex-shrink:0;margin-top:7px}
+.pc-link{
+  font-size:13px;font-weight:500;color:var(--accent3);
+  text-decoration:none;display:flex;align-items:center;gap:8px;
+  transition:gap 0.2s;margin-top:auto;
+}
+.pc-link:hover{gap:14px}
+.pcard-feat{background:linear-gradient(160deg,var(--bg3),var(--bg4));border-top:1px solid rgba(59,130,246,0.3)}
+.feat-tag{
+  position:absolute;top:0;right:0;
+  background:var(--accent);color:#fff;
+  font-size:10px;font-weight:500;padding:5px 14px;letter-spacing:0.5px;
+}
+
+/* ══ SERVICES ══ */
+#services{}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:64px}
+.scard{
+  background:var(--bg2);padding:44px 36px;
+  position:relative;overflow:hidden;transition:all 0.3s;
+}
+.scard::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform 0.4s;
+}
+.scard:hover::after{transform:scaleX(1)}
+.scard:hover{background:var(--bg3)}
+.scard-n{
+  font-family:'Syne',sans-serif;font-size:64px;font-weight:800;
+  color:rgba(255,255,255,0.03);line-height:1;letter-spacing:-3px;
+  margin-bottom:24px;transition:color 0.3s;
+}
+.scard:hover .scard-n{color:rgba(37,99,235,0.08)}
+.scard-ico{width:40px;height:40px;margin-bottom:20px;opacity:0.6}
+.scard-ico svg{width:100%;height:100%}
+.scard-title{
+  font-family:'Syne',sans-serif;font-size:20px;font-weight:700;
+  letter-spacing:-0.5px;margin-bottom:14px;
+}
+.scard-desc{font-size:14px;font-weight:300;color:var(--gray2);line-height:1.7}
+.scard-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
+.stag{
+  font-size:11px;font-weight:400;padding:4px 12px;
+  background:rgba(255,255,255,0.03);color:var(--gray);border:1px solid var(--line2);
+}
+
+/* ══ ABOUT + COUNTER ══ */
+#about{}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.about-eyebrow{margin-bottom:8px}
+.about-title{}
+.about-desc{font-size:16px;font-weight:300;color:var(--gray2);line-height:1.75;margin-top:20px}
+.timeline{margin-top:52px;padding-left:24px;position:relative}
+.timeline::before{
+  content:'';position:absolute;left:0;top:4px;bottom:4px;
+  width:1px;background:linear-gradient(to bottom,var(--accent),transparent);
+}
+.tl{position:relative;margin-bottom:36px}
+.tl::before{
+  content:'';position:absolute;left:-28px;top:5px;
+  width:8px;height:8px;background:var(--accent);border-radius:50%;
+  box-shadow:0 0 0 3px rgba(37,99,235,0.15);
+}
+.tl-year{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--accent3);margin-bottom:4px}
+.tl-text{font-size:14px;font-weight:300;color:var(--gray2);line-height:1.6}
+/* Counter boxes */
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:52px}
+.cbox{background:var(--bg2);padding:32px 28px}
+.cbox-num{
+  font-family:'Syne',sans-serif;font-size:52px;font-weight:800;
+  line-height:1;letter-spacing:-2px;color:var(--white);
+}
+.cbox-num em{color:var(--accent3);font-style:normal}
+.cbox-lbl{font-size:13px;font-weight:300;color:var(--gray);margin-top:6px}
+/* Certificates */
+.certs{display:flex;flex-direction:column;gap:1px;background:var(--line)}
+.cert{
+  background:var(--bg2);padding:22px 24px;
+  display:flex;align-items:center;gap:20px;
+  transition:all 0.3s;
+}
+.cert:hover{background:var(--bg3);transform:translateX(8px)}
+.cert-ico{
+  width:48px;height:48px;flex-shrink:0;
+  background:rgba(37,99,235,0.06);border:1px solid rgba(37,99,235,0.12);
+  display:flex;align-items:center;justify-content:center;
+}
+.cert-ico svg{width:22px;height:22px}
+.cert-name{font-size:13px;font-weight:600;color:var(--white);margin-bottom:2px}
+.cert-desc{font-size:12px;font-weight:300;color:var(--gray)}
+
+/* ══ COMPARISON ══ */
+#compare{}
+.compare-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.cmp-table{background:var(--bg2);border:1px solid var(--line)}
+.cmp-head{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;
+  background:rgba(37,99,235,0.06);border-bottom:1px solid var(--line);
+}
+.ch{padding:16px 20px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.ch.us{color:var(--accent3)}
+.ch.them{color:var(--gray)}
+.cmp-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;border-bottom:1px solid var(--line);transition:background 0.2s}
+.cmp-row:last-child{border-bottom:none}
+.cmp-row:hover{background:rgba(37,99,235,0.03)}
+.cc{padding:16px 20px;font-size:13px;font-weight:300;display:flex;align-items:center}
+.cc.feat{color:var(--gray2)}
+.chk{color:#4ade80;font-size:16px}
+.crs{color:#f87171;font-size:16px}
+
+/* ══ PROJECTS ══ */
+#projects{}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);margin-top:64px}
+.proj{
+  position:relative;overflow:hidden;cursor:pointer;
+  min-height:260px;background:var(--bg3);
+}
+.proj.wide{grid-column:span 2}
+.proj-bg{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  transition:transform 0.5s;
+}
+.proj:hover .proj-bg{transform:scale(1.06)}
+.proj-bg svg{width:100px;height:100px;opacity:0.06;transition:opacity 0.3s}
+.proj:hover .proj-bg svg{opacity:0.12}
+.proj-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,16,30,0.97) 0%,transparent 60%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:28px;
+  opacity:0;transform:translateY(16px);transition:all 0.4s;
+}
+.proj:hover .proj-overlay{opacity:1;transform:none}
+.proj-tag{font-size:11px;font-weight:400;color:var(--accent3);margin-bottom:6px}
+.proj-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.5px;margin-bottom:6px}
+.proj-meta{font-size:12px;font-weight:300;color:var(--gray)}
+.proj-label{
+  position:absolute;bottom:0;left:0;right:0;padding:18px 24px;
+  background:linear-gradient(to top,rgba(6,16,30,0.88),transparent);
+}
+.proj-label-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;letter-spacing:-0.3px;color:var(--gray2)}
+/* BG gradients per project */
+.p1{background:linear-gradient(135deg,#091526,#06101e)}
+.p2{background:linear-gradient(135deg,#0d1c34,#091526)}
+.p3{background:linear-gradient(135deg,#0a1a28,#091526)}
+.p4{background:linear-gradient(135deg,#0d1c34,#06101e)}
+.p5{background:linear-gradient(135deg,#091e34,#0d1c34)}
+
+/* ══ TIPS ══ */
+#tips{}
+.tips-grid{display:grid;grid-template-columns:340px 1fr;gap:0;align-items:start}
+.tips-nav{border-right:1px solid var(--line)}
+.tip-nav-item{
+  padding:22px 28px;border-bottom:1px solid var(--line);
+  cursor:pointer;transition:all 0.22s;border-left:2px solid transparent;
+}
+.tip-nav-item.on,.tip-nav-item:hover{
+  background:rgba(37,99,235,0.04);border-left-color:var(--accent2);
+}
+.tip-nav-item.on .tip-nav-title{color:var(--white)}
+.tip-nav-num{font-size:11px;font-weight:400;color:var(--gray);margin-bottom:5px}
+.tip-nav-title{
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:700;
+  letter-spacing:-0.3px;color:var(--gray2);transition:color 0.2s;
+}
+.tip-nav-sub{font-size:12px;font-weight:300;color:var(--gray);margin-top:3px}
+.tips-body{padding:0 0 0 60px}
+.tip-panel{display:none}
+.tip-panel.on{display:block;animation:tpIn 0.4s both}
+@keyframes tpIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tip-big{
+  font-family:'Syne',sans-serif;font-size:108px;font-weight:800;
+  color:rgba(255,255,255,0.025);line-height:1;letter-spacing:-6px;
+  margin-bottom:-24px;
+}
+.tip-title{
+  font-family:'Syne',sans-serif;font-size:34px;font-weight:800;
+  letter-spacing:-1px;margin-bottom:20px;
+}
+.tip-desc{font-size:15px;font-weight:300;color:var(--gray2);line-height:1.78;margin-bottom:32px}
+.tip-checks{list-style:none;display:flex;flex-direction:column;gap:14px}
+.tip-checks li{
+  display:flex;align-items:flex-start;gap:14px;
+  font-size:14px;font-weight:300;color:var(--gray2);line-height:1.6;
+}
+.tick{
+  width:20px;height:20px;flex-shrink:0;margin-top:1px;
+  background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.18);
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ══ REVIEWS ══ */
+#reviews{}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:64px}
+.rcard{
+  background:var(--bg2);padding:36px 32px;
+  position:relative;overflow:hidden;transition:background 0.3s;
+}
+.rcard::before{
+  content:'"';position:absolute;top:16px;right:20px;
+  font-family:'Syne',sans-serif;font-size:128px;font-weight:800;
+  color:rgba(255,255,255,0.025);line-height:1;pointer-events:none;
+}
+.rcard:hover{background:var(--bg3)}
+.rstars{color:#f59e0b;letter-spacing:3px;font-size:12px;margin-bottom:20px}
+.rtext{
+  font-size:15px;font-weight:300;font-style:italic;
+  color:var(--gray2);line-height:1.75;margin-bottom:28px;position:relative;z-index:1;
+}
+.rsep{height:1px;background:var(--line2);margin-bottom:22px}
+.rperson{display:flex;align-items:center;gap:14px}
+.rava{
+  width:46px;height:46px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
+}
+.rname{font-size:14px;font-weight:600;color:var(--white);margin-bottom:2px}
+.rrole{font-size:11px;font-weight:300;color:var(--gray)}
+
+/* ══ TICKER ══ */
+.ticker-wrap{
+  overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:16px 0;margin-top:60px;background:var(--bg2);
+}
+.ticker-inner{display:flex;animation:tickRun 24s linear infinite;white-space:nowrap}
+.ticker-inner:hover{animation-play-state:paused}
+.tick-item{
+  display:inline-flex;align-items:center;gap:0;flex-shrink:0;
+  font-size:12px;font-weight:400;color:var(--gray);
+}
+.tick-item strong{color:var(--accent3);font-weight:600;margin-right:6px}
+.tick-divider{width:1px;height:14px;background:var(--line2);margin:0 36px;display:inline-block;vertical-align:middle}
+@keyframes tickRun{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ══ CONTACT ══ */
+#contact{}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
+.c-info{}
+.c-points{display:flex;flex-direction:column;gap:1px;background:var(--line);margin-top:44px}
+.cpt{
+  background:var(--bg2);padding:20px 24px;
+  display:flex;align-items:center;gap:18px;transition:background 0.2s;
+}
+.cpt:hover{background:var(--bg3)}
+.cpt-ico{
+  width:44px;height:44px;flex-shrink:0;
+  background:rgba(37,99,235,0.06);border:1px solid rgba(37,99,235,0.12);
+  display:flex;align-items:center;justify-content:center;
+}
+.cpt-ico svg{width:18px;height:18px}
+.cpt-label{font-size:11px;font-weight:400;color:var(--gray);margin-bottom:3px}
+.cpt-val{font-size:14px;font-weight:500;color:var(--white)}
+/* Map */
+.map-wrap{
+  margin-top:2px;height:220px;background:var(--bg3);
+  border:1px solid var(--line);position:relative;overflow:hidden;
+}
+.map-inner{width:100%;height:100%;border:none}
+/* Telegram CTA */
+.tg-cta{
+  background:linear-gradient(135deg,var(--bg4),var(--bg3));
+  border:1px solid rgba(37,99,235,0.2);
+  padding:32px 28px;margin-top:2px;position:relative;overflow:hidden;
+}
+.tg-cta::before{
+  content:'';position:absolute;top:-50px;right:-50px;
+  width:160px;height:160px;background:rgba(37,99,235,0.05);border-radius:50%;
+}
+.tg-title{
+  font-family:'Syne',sans-serif;font-size:22px;font-weight:800;
+  letter-spacing:-0.5px;margin-bottom:8px;
+}
+.tg-sub{font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);margin-bottom:20px}
+.tg-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--gray2);
+  padding:11px 24px;font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:400;text-decoration:none;
+  border:1px solid rgba(255,255,255,0.2);transition:all 0.2s;
+}
+.tg-btn:hover{border-color:rgba(255,255,255,0.4);color:var(--white)}
+/* Form */
+.c-form{background:var(--bg2);border:1px solid var(--line);padding:44px}
+.form-title{
+  font-family:'Syne',sans-serif;font-size:28px;font-weight:800;
+  letter-spacing:-1px;margin-bottom:36px;
+}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.fg{margin-bottom:16px}
+.fg label{
+  display:block;font-size:11px;font-weight:400;color:var(--gray);margin-bottom:8px;letter-spacing:0.3px;
+}
+.fg input,.fg select,.fg textarea{
+  width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--line2);
+  color:var(--white);padding:13px 16px;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:300;
+  outline:none;transition:border-color 0.2s;appearance:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent2)}
+.fg select option{background:var(--bg2)}
+.fg textarea{resize:vertical;min-height:88px}
+.f-submit{
+  width:100%;background:var(--accent);color:#fff;
+  padding:16px;font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:500;letter-spacing:0.2px;
+  border:none;cursor:pointer;transition:all 0.3s;margin-top:6px;
+}
+.f-submit:hover{background:var(--accent2);box-shadow:0 8px 32px rgba(37,99,235,0.35)}
+.f-note{font-size:11px;font-weight:300;color:var(--gray);margin-top:10px;text-align:center;line-height:1.5}
+
+/* ══ FOOTER ══ */
+footer{background:#040c18;border-top:1px solid var(--line);padding:64px 0 32px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:52px}
+.foot-tagline{font-size:13px;font-weight:300;color:var(--gray);line-height:1.7;max-width:260px;margin-top:16px}
+.foot-social{display:flex;gap:8px;margin-top:24px}
+.soc{
+  width:38px;height:38px;background:rgba(255,255,255,0.03);
+  border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all 0.2s;text-decoration:none;
+}
+.soc:hover{background:var(--accent);border-color:var(--accent)}
+.soc svg{width:15px;height:15px}
+.foot-col-title{
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  color:var(--white);margin-bottom:20px;
+}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.foot-links a{font-size:13px;font-weight:300;color:var(--gray);text-decoration:none;transition:color 0.2s}
+.foot-links a:hover{color:var(--white)}
+.foot-bottom{
+  border-top:1px solid var(--line);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.foot-copy{font-size:11px;font-weight:300;color:var(--gray)}
+.foot-legal{display:flex;gap:20px}
+.foot-legal a{font-size:11px;font-weight:300;color:var(--gray);text-decoration:none;transition:color 0.2s}
+.foot-legal a:hover{color:var(--white)}
+
+/* Lang */
+[data-ru]{display:none}
+[data-uz]{display:block}
+span[data-ru],span[data-uz],a[data-ru],a[data-uz]{display:inline}
+
+/* Responsive */
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+  .topbar,.topbar-contacts span:last-child{display:none}
+  .topbar{display:flex;padding:0 20px}
+  nav{top:0;padding:0 20px}
+  #hero{padding-top:80px}
+  .hero-inner,.wrap{padding:0 20px}
+  .nav-menu{display:none}
+  .hero-h1{font-size:52px;letter-spacing:-2px}
+  .hero-stats{flex-wrap:wrap;gap:32px}
+  .hstat{border-right:none;padding-right:0;margin-right:0}
+  .pgrid,.srv-grid,.rev-grid,.proj-grid{grid-template-columns:1fr}
+  .proj.wide{grid-column:span 1}
+  .about-grid,.compare-layout,.contact-grid,.tips-grid{grid-template-columns:1fr}
+  .tips-nav{border-right:none}
+  .tips-body{padding:40px 0 0}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  section{padding:80px 0}
+  .counters{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div style="text-align:center">
+    <div class="intro-logo">ELE<em>GAN</em></div>
+    <div class="intro-line"></div>
+    <div class="intro-sub" data-uz>Dizel Generatorlar</div>
+    <div class="intro-sub" data-ru>Дизельные Генераторы</div>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-contacts">
+    <a href="tel:+998712000000">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.07 9.8a2 2 0 011.72-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 14.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +998 71 200 00 00
+    </a>
+    <a href="mailto:info@elegan.uz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      info@elegan.uz
+    </a>
+    <span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span data-uz>Du–Shan: 09:00–18:00 · Xizmat 24/7</span>
+      <span data-ru>Пн–Сб: 09:00–18:00 · Сервис 24/7</span>
+    </span>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn on" onclick="setLang('uz')">UZ</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo-wrap">
+    <svg class="logo-svg" viewBox="0 0 220 52" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 36 Q28 8 72 20 Q96 28 108 34" stroke="#2563eb" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M10 42 Q38 54 82 46 Q110 40 128 34" stroke="#1a5fb4" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <text x="48" y="40" font-family="Syne,sans-serif" font-size="26" font-weight="800" fill="#ffffff" letter-spacing="-1">ELE</text>
+      <text x="106" y="40" font-family="Syne,sans-serif" font-size="26" font-weight="400" fill="#7b90ad" letter-spacing="-1">GAN</text>
+    </svg>
+  </a>
+  <ul class="nav-menu" id="navMenu">
+    <li><a href="#products" data-uz>Mahsulotlar</a><a href="#products" data-ru>Продукты</a></li>
+    <li><a href="#services" data-uz>Xizmatlar</a><a href="#services" data-ru>Услуги</a></li>
+    <li><a href="#about" data-uz>Biz haqimizda</a><a href="#about" data-ru>О нас</a></li>
+    <li><a href="#projects" data-uz>Loyihalar</a><a href="#projects" data-ru>Проекты</a></li>
+    <li><a href="#tips" data-uz>Maslahatlar</a><a href="#tips" data-ru>Советы</a></li>
+    <li><a href="#reviews" data-uz>Sharhlar</a><a href="#reviews" data-ru>Отзывы</a></li>
+    <li><a href="#contact" class="nav-cta" data-uz>Ariza berish</a><a href="#contact" class="nav-cta" data-ru>Оставить заявку</a></li>
+  </ul>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-scan"></div>
+  <div class="hero-inner">
+    <div class="hero-label">
+      <span class="hero-label-line"></span>
+      <span class="live"></span>
+      <span data-uz>O'zbekistondagi №1 dizel generator yetkazib beruvchisi</span>
+      <span data-ru>Поставщик дизельных генераторов №1 в Узбекистане</span>
+    </div>
+    <h1 class="hero-h1">
+      <span class="solid" data-uz>ISHONCHLI</span><span class="solid" data-ru>НАДЁЖНЫЕ</span>
+      <span class="outline" data-uz>DIZEL</span><span class="outline" data-ru>ДИЗЕЛЬНЫЕ</span>
+      <span class="colored" data-uz>GENERATORLAR</span><span class="colored" data-ru>ГЕНЕРАТОРЫ</span>
+    </h1>
+    <p class="hero-desc" data-uz>Kichik ofisdan tortib yirik sanoat zavodlarigacha — har xil quvvatdagi dizel generatorlar. Loyihalash, yetkazib berish, o'rnatish, kafolat va 24/7 texnik xizmat — barchasi bitta shartnomada.</p>
+    <p class="hero-desc" data-ru>От небольшого офиса до крупного промышленного завода — дизельные генераторы любой мощности. Проектирование, доставка, монтаж, гарантия и техсервис 24/7 — всё в одном договоре.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">
+        <span data-uz>Katalogni ko'rish</span><span data-ru>Смотреть каталог</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#contact" class="btn-secondary">
+        <span data-uz>Bepul maslahat olish</span><span data-ru>Бесплатная консультация</span>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-num" data-count="500">0<em>+</em></div>
+        <div class="hstat-lbl" data-uz>O'rnatilgan generator</div>
+        <div class="hstat-lbl" data-ru>Установленных генераторов</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num" data-count="10">0<em> yil</em></div>
+        <div class="hstat-lbl" data-uz>Sohadagi tajriba</div>
+        <div class="hstat-lbl" data-ru>Лет опыта в отрасли</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">24<em>/7</em></div>
+        <div class="hstat-lbl" data-uz>Texnik xizmat</div>
+        <div class="hstat-lbl" data-ru>Техническое обслуживание</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num" data-count="14">0<em> ta</em></div>
+        <div class="hstat-lbl" data-uz>Viloyatda xizmat</div>
+        <div class="hstat-lbl" data-ru>Регионов обслуживания</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ MARQUEE ══════ -->
+<div class="marquee-section">
+  <div class="marquee-label" data-uz>Bizning mijozlarimiz</div>
+  <div class="marquee-label" data-ru>Наши клиенты</div>
+  <div class="marquee-track">
+    <div class="marquee-row" id="marqueeRow">
+      <div class="client-logo">NORMA TEXTILE</div>
+      <div class="client-logo">GRAND HOTEL</div>
+      <div class="client-logo">MEDINA CLINIC</div>
+      <div class="client-logo">MEGA MALL</div>
+      <div class="client-logo">AGRO INVEST</div>
+      <div class="client-logo">SILK ROAD</div>
+      <div class="client-logo">KORZINKA</div>
+      <div class="client-logo">ARTEL</div>
+      <div class="client-logo">HAMKOR BANK</div>
+      <div class="client-logo">IPAK YOLI</div>
+      <!-- duplicate -->
+      <div class="client-logo">NORMA TEXTILE</div>
+      <div class="client-logo">GRAND HOTEL</div>
+      <div class="client-logo">MEDINA CLINIC</div>
+      <div class="client-logo">MEGA MALL</div>
+      <div class="client-logo">AGRO INVEST</div>
+      <div class="client-logo">SILK ROAD</div>
+      <div class="client-logo">KORZINKA</div>
+      <div class="client-logo">ARTEL</div>
+      <div class="client-logo">HAMKOR BANK</div>
+      <div class="client-logo">IPAK YOLI</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PRODUCTS ══════ -->
+<section id="products">
+  <div class="wrap">
+    <div class="prod-head rv">
+      <div>
+        <div class="sec-eyebrow" data-uz>Mahsulotlar katalogi</div>
+        <div class="sec-eyebrow" data-ru>Каталог продукции</div>
+        <h2 class="sec-title" data-uz>DIZEL GENERATORLAR</h2>
+        <h2 class="sec-title" data-ru>ДИЗЕЛЬНЫЕ ГЕНЕРАТОРЫ</h2>
+      </div>
+      <p class="sec-sub" style="max-width:420px" data-uz>10 kVA dan 2000 kVA gacha — Yevropaning yetakchi brendlari. Har bir biznesga mos yechim.</p>
+      <p class="sec-sub" style="max-width:420px" data-ru>От 10 до 2000 кВА — ведущие европейские бренды. Решение для каждого бизнеса.</p>
+    </div>
+    <div class="filters rv d1">
+      <button class="f on" onclick="filtProd(this,'all')" data-uz>Barchasi</button>
+      <button class="f on" onclick="filtProd(this,'all')" data-ru>Все</button>
+      <button class="f" onclick="filtProd(this,'s')" data-uz>10–50 kVA</button>
+      <button class="f" onclick="filtProd(this,'s')" data-ru>10–50 кВА</button>
+      <button class="f" onclick="filtProd(this,'m')" data-uz>50–200 kVA</button>
+      <button class="f" onclick="filtProd(this,'m')" data-ru>50–200 кВА</button>
+      <button class="f" onclick="filtProd(this,'l')" data-uz>200–2000 kVA</button>
+      <button class="f" onclick="filtProd(this,'l')" data-ru>200–2000 кВА</button>
+      <button class="f" onclick="filtProd(this,'silent')" data-uz>Silent seriya</button>
+      <button class="f" onclick="filtProd(this,'silent')" data-ru>Silent серия</button>
+    </div>
+    <div class="pgrid" id="pgrid">
+      <div class="pcard rv d1" data-cat="s">
+        <span class="pc-cat" data-uz>Ofis / Do'kon</span><span class="pc-cat" data-ru>Офис / Магазин</span>
+        <div class="pc-icon"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><rect x="4" y="16" width="36" height="22" rx="2"/><rect x="10" y="22" width="10" height="10" rx="1"/><circle cx="30" cy="27" r="4"/><line x1="16" y1="8" x2="16" y2="16" stroke-width="2"/></svg></div>
+        <div class="pc-name" data-uz>EG-10 Standart</div><div class="pc-name" data-ru>EG-10 Стандарт</div>
+        <div class="pc-kva">10 <small>kVA</small></div>
+        <ul class="pc-list">
+          <li data-uz>Avtomatik ishga tushish (ATS)</li><li data-ru>Автоматический запуск (ATS)</li>
+          <li data-uz>Ovoz o'chirgich kabina</li><li data-ru>Шумоглушитель</li>
+          <li data-uz>1 yil kafolat</li><li data-ru>Гарантия 1 год</li>
+        </ul>
+        <a href="#contact" class="pc-link" data-uz>Narxni bilish <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#contact" class="pc-link" data-ru>Узнать цену <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="pcard rv d2" data-cat="s">
+        <span class="pc-cat" data-uz>Kichik biznes</span><span class="pc-cat" data-ru>Малый бизнес</span>
+        <div class="pc-icon"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><rect x="6" y="14" width="32" height="22" rx="2"/><rect x="12" y="20" width="8" height="10" rx="1"/><rect x="24" y="22" width="8" height="8" rx="1"/><line x1="14" y1="6" x2="14" y2="14" stroke-width="2"/><line x1="30" y1="6" x2="30" y2="14" stroke-width="2"/></svg></div>
+        <div class="pc-name" data-uz>EG-30 Comfort</div><div class="pc-name" data-ru>EG-30 Комфорт</div>
+        <div class="pc-kva">30 <small>kVA</small></div>
+        <ul class="pc-list">
+          <li data-uz>ATS panel kiritilgan</li><li data-ru>Встроенная панель ATS</li>
+          <li data-uz>Raqamli boshqaruv tizimi</li><li data-ru>Цифровая система управления</li>
+          <li data-uz>2 yil kafolat</li><li data-ru>Гарантия 2 года</li>
+        </ul>
+        <a href="#contact" class="pc-link" data-uz>Narxni bilish <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#contact" class="pc-link" data-ru>Узнать цену <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="pcard rv d3" data-cat="s silent">
+        <span class="pc-cat green" data-uz>Silent — Jimjit</span><span class="pc-cat green" data-ru>Silent — Тихий</span>
+        <div class="pc-icon"><svg viewBox="0 0 44 44" fill="none" stroke="#4ade80" stroke-width="1.5"><rect x="6" y="14" width="32" height="22" rx="2"/><path d="M14 26 Q14 20 20 20 Q26 20 26 26 Q26 32 20 32 Q14 32 14 26"/><line x1="28" y1="18" x2="36" y2="18" stroke-dasharray="2 2"/><line x1="28" y1="24" x2="34" y2="24" stroke-dasharray="2 2"/></svg></div>
+        <div class="pc-name" data-uz>EG-50 Silent</div><div class="pc-name" data-ru>EG-50 Silent</div>
+        <div class="pc-kva">50 <small>kVA</small></div>
+        <ul class="pc-list">
+          <li data-uz>60 dB shovqin darajasi</li><li data-ru>Уровень шума 60 дБ</li>
+          <li data-uz>Kam yoqilg'i sarfi</li><li data-ru>Низкий расход топлива</li>
+          <li data-uz>2 yil kafolat</li><li data-ru>Гарантия 2 года</li>
+        </ul>
+        <a href="#contact" class="pc-link" data-uz>Narxni bilish <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#contact" class="pc-link" data-ru>Узнать цену <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="pcard pcard-feat rv d4" data-cat="m">
+        <div class="feat-tag" data-uz>ENG KO'P SOTILADI</div><div class="feat-tag" data-ru>ХИТ ПРОДАЖ</div>
+        <span class="pc-cat" data-uz>Tadbirkorlar uchun</span><span class="pc-cat" data-ru>Для предпринимателей</span>
+        <div class="pc-icon"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><rect x="4" y="14" width="36" height="22" rx="2"/><rect x="10" y="20" width="10" height="10" rx="1"/><circle cx="30" cy="25" r="5"/><polygon points="30,22 28,26 32,26" fill="#3b82f6" opacity="0.5"/><line x1="14" y1="6" x2="14" y2="14" stroke-width="2"/><line x1="30" y1="6" x2="30" y2="14" stroke-width="2"/></svg></div>
+        <div class="pc-name" data-uz>EG-100 Pro</div><div class="pc-name" data-ru>EG-100 Про</div>
+        <div class="pc-kva">100 <small>kVA</small></div>
+        <ul class="pc-list">
+          <li data-uz>SmartPanel boshqaruv tizimi</li><li data-ru>Система управления SmartPanel</li>
+          <li data-uz>GSM orqali uzoqdan nazorat</li><li data-ru>Удалённый контроль через GSM</li>
+          <li data-uz>3 yil kafolat</li><li data-ru>Гарантия 3 года</li>
+          <li data-uz>24/7 xizmat ko'rsatish</li><li data-ru>Обслуживание 24/7</li>
+        </ul>
+        <a href="#contact" class="pc-link" data-uz>Narxni bilish <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#contact" class="pc-link" data-ru>Узнать цену <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="pcard rv d1" data-cat="m silent">
+        <span class="pc-cat green">Silent Pro</span>
+        <div class="pc-icon"><svg viewBox="0 0 44 44" fill="none" stroke="#4ade80" stroke-width="1.5"><rect x="6" y="16" width="32" height="20" rx="2"/><rect x="12" y="22" width="12" height="8" rx="1"/><rect x="28" y="24" width="6" height="6" rx="1"/><line x1="18" y1="8" x2="18" y2="16" stroke-width="2"/></svg></div>
+        <div class="pc-name" data-uz>EG-150 Silent</div><div class="pc-name" data-ru>EG-150 Silent</div>
+        <div class="pc-kva">150 <small>kVA</small></div>
+        <ul class="pc-list">
+          <li data-uz>Maxsus akustik izolyatsiya</li><li data-ru>Специальная акустическая изоляция</li>
+          <li data-uz>Suv sovutish tizimi</li><li data-ru>Система водяного охлаждения</li>
+          <li data-uz>3 yil kafolat</li><li data-ru>Гарантия 3 года</li>
+        </ul>
+        <a href="#contact" class="pc-link" data-uz>Narxni bilish <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#contact" class="pc-link" data-ru>Узнать цену <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="pcard rv d2" data-cat="m">
+        <span class="pc-cat" data-uz>Mehmonxona / Klinika</span><span class="pc-cat" data-ru>Отель / Клиника</span>
+        <div class="pc-icon"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><rect x="4" y="12" width="36" height="24" rx="2"/><rect x="10" y="18" width="8" height="12" rx="1"/><rect x="22" y="18" width="12" height="6" rx="1"/><circle cx="28" cy="30" r="3"/></svg></div>
+        <div class="pc-name" data-uz>EG-200 Hotel</div><div class="pc-name" data-ru>EG-200 Отель</div>
+        <div class="pc-kva">200 <small>kVA</small></div>
+        <ul class="pc-list">
+          <li data-uz>3 soniyada avtomatik ishga tushish</li><li data-ru>Автозапуск за 3 секунды</li>
+          <li data-uz>Parallel ulash imkoniyati</li><li data-ru>Возможность параллельного подключения</li>
+          <li data-uz>3 yil kafolat</li><li data-ru>Гарантия 3 года</li>
+        </ul>
+        <a href="#contact" class="pc-link" data-uz>Narxni bilish <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#contact" class="pc-link" data-ru>Узнать цену <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="pcard rv d3" data-cat="l">
+        <span class="pc-cat" data-uz>Sanoat</span><span class="pc-cat" data-ru>Промышленность</span>
+        <div class="pc-icon"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><rect x="2" y="18" width="40" height="18" rx="2"/><rect x="8" y="24" width="6" height="8" rx="1"/><rect x="18" y="24" width="6" height="8" rx="1"/><rect x="28" y="22" width="8" height="10" rx="1"/><line x1="10" y1="10" x2="10" y2="18" stroke-width="2"/><line x1="22" y1="6" x2="22" y2="18" stroke-width="2"/></svg></div>
+        <div class="pc-name" data-uz>EG-500 Industrial</div><div class="pc-name" data-ru>EG-500 Индустриал</div>
+        <div class="pc-kva">500 <small>kVA</small></div>
+        <ul class="pc-list">
+          <li data-uz>SCADA tizimi bilan integratsiya</li><li data-ru>Интеграция с системой SCADA</li>
+          <li data-uz>Parallel sinxronizatsiya</li><li data-ru>Параллельная синхронизация</li>
+          <li data-uz>5 yil kafolat</li><li data-ru>Гарантия 5 лет</li>
+        </ul>
+        <a href="#contact" class="pc-link" data-uz>Murojaat qilish <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#contact" class="pc-link" data-ru>Связаться <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="pcard rv d4" data-cat="l">
+        <span class="pc-cat" data-uz>Ko'chma / Qurilish</span><span class="pc-cat" data-ru>Мобильный / Стройка</span>
+        <div class="pc-icon"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><rect x="4" y="16" width="34" height="18" rx="2"/><circle cx="11" cy="38" r="4"/><circle cx="33" cy="38" r="4"/><rect x="10" y="22" width="10" height="6" rx="1"/><rect x="24" y="24" width="8" height="4" rx="1"/></svg></div>
+        <div class="pc-name" data-uz>EG-300 Mobile</div><div class="pc-name" data-ru>EG-300 Мобильный</div>
+        <div class="pc-kva">300 <small>kVA</small></div>
+        <ul class="pc-list">
+          <li data-uz>Ko'chirma g'ildirakli platforma</li><li data-ru>Передвижная платформа на колёсах</li>
+          <li data-uz>IP44 himoya darajasi</li><li data-ru>Степень защиты IP44</li>
+          <li data-uz>4 yil kafolat</li><li data-ru>Гарантия 4 года</li>
+        </ul>
+        <a href="#contact" class="pc-link" data-uz>Narxni bilish <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#contact" class="pc-link" data-ru>Узнать цену <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SERVICES ══════ -->
+<section id="services" class="bg2">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-eyebrow" data-uz>Xizmatlar</div><div class="sec-eyebrow" data-ru>Услуги</div>
+      <h2 class="sec-title" data-uz>BIZNING XIZMATLAR</h2><h2 class="sec-title" data-ru>НАШИ УСЛУГИ</h2>
+      <p class="sec-sub" data-uz>Generatorni sotib olishdan tortib, ko'p yillik xizmat ko'rsatishgacha — hammasi bitta shartnomada.</p>
+      <p class="sec-sub" data-ru>От покупки генератора до многолетнего сервисного обслуживания — всё в одном договоре.</p>
+    </div>
+    <div class="srv-grid">
+      <div class="scard rv d1">
+        <div class="scard-n">01</div>
+        <div class="scard-ico"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><circle cx="22" cy="22" r="14"/><path d="M16 22 L20 26 L28 18" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="scard-title" data-uz>Texnik Maslahat</div><div class="scard-title" data-ru>Техническая Консультация</div>
+        <p class="scard-desc" data-uz>Mutaxassisimiz ehtiyojingizni tahlil qilib, eng mos generator modelini bepul tanlashda yordam beradi.</p>
+        <p class="scard-desc" data-ru>Специалист бесплатно проанализирует ваши потребности и поможет выбрать оптимальную модель.</p>
+        <div class="scard-tags"><span class="stag" data-uz>Bepul</span><span class="stag" data-ru>Бесплатно</span><span class="stag" data-uz>30 daqiqa</span><span class="stag" data-ru>30 минут</span></div>
+      </div>
+      <div class="scard rv d2">
+        <div class="scard-n">02</div>
+        <div class="scard-ico"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><rect x="8" y="12" width="28" height="20" rx="2"/><line x1="14" y1="8" x2="14" y2="12"/><line x1="30" y1="8" x2="30" y2="12"/><line x1="14" y1="20" x2="30" y2="20"/><line x1="14" y1="26" x2="22" y2="26"/></svg></div>
+        <div class="scard-title" data-uz>Loyihalash va O'rnatish</div><div class="scard-title" data-ru>Проектирование и Монтаж</div>
+        <p class="scard-desc" data-uz>Elektr tizimini loyihalash, generator o'rnatish va ishga tushirish. Sertifikatlangan muhandislar tomonidan.</p>
+        <p class="scard-desc" data-ru>Проектирование электросистемы, монтаж и пуско-наладка. Выполняется сертифицированными инженерами.</p>
+        <div class="scard-tags"><span class="stag" data-uz>Sertifikat</span><span class="stag" data-ru>Сертификат</span><span class="stag" data-uz>Kafolat</span><span class="stag" data-ru>Гарантия</span></div>
+      </div>
+      <div class="scard rv d3">
+        <div class="scard-n">03</div>
+        <div class="scard-ico"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" transform="scale(0.9) translate(2,2)"/></svg></div>
+        <div class="scard-title" data-uz>Texnik Xizmat (TO)</div><div class="scard-title" data-ru>Техническое Обслуживание</div>
+        <p class="scard-desc" data-uz>Rejalashtirilgan TO, original ehtiyot qismlar va ish samaradorligini tiklash. Generator umrini 2x uzaytiradi.</p>
+        <p class="scard-desc" data-ru>Плановое ТО, оригинальные запчасти и восстановление производительности. Удваивает срок службы.</p>
+        <div class="scard-tags"><span class="stag" data-uz>Original qismlar</span><span class="stag" data-ru>Оригинал запчасти</span></div>
+      </div>
+      <div class="scard rv d1">
+        <div class="scard-n">04</div>
+        <div class="scard-ico"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><path d="M22 8 C14 8 8 14 8 22" stroke-linecap="round"/><path d="M30 8 L36 8 L36 14" stroke-linecap="round"/><line x1="22" y1="22" x2="34" y2="10"/><circle cx="22" cy="22" r="3" fill="#3b82f6" opacity="0.5"/></svg></div>
+        <div class="scard-title" data-uz>Favqulodda Xizmat</div><div class="scard-title" data-ru>Аварийный Выезд</div>
+        <p class="scard-desc" data-uz>Toshkent bo'ylab 2 soat ichida chiqish kafolati. Tezkor diagnostika va tuzatish. 365 kun, 24 soat.</p>
+        <p class="scard-desc" data-ru>Гарантия выезда по Ташкенту за 2 часа. Быстрая диагностика и устранение. 365 дней, 24 часа.</p>
+        <div class="scard-tags"><span class="stag">24/7</span><span class="stag" data-uz>2 soat</span><span class="stag" data-ru>2 часа</span></div>
+      </div>
+      <div class="scard rv d2">
+        <div class="scard-n">05</div>
+        <div class="scard-ico"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><rect x="10" y="16" width="24" height="16" rx="2"/><path d="M16 16 L16 12 L28 12 L28 16"/><line x1="22" y1="12" x2="22" y2="8"/><circle cx="22" cy="8" r="2" fill="#3b82f6" opacity="0.5"/></svg></div>
+        <div class="scard-title" data-uz>Uzoqdan Monitoring</div><div class="scard-title" data-ru>Удалённый Мониторинг</div>
+        <p class="scard-desc" data-uz>GSM va internet orqali generatorni real vaqtda kuzatish. Telefon orqali holat, yoqilg'i, harorat.</p>
+        <p class="scard-desc" data-ru>Мониторинг генератора в реальном времени через GSM и интернет. Состояние, топливо, температура.</p>
+        <div class="scard-tags"><span class="stag">GSM</span><span class="stag">IoT</span><span class="stag">App</span></div>
+      </div>
+      <div class="scard rv d3">
+        <div class="scard-n">06</div>
+        <div class="scard-ico"><svg viewBox="0 0 44 44" fill="none" stroke="#3b82f6" stroke-width="1.5"><rect x="10" y="18" width="24" height="18" rx="2"/><path d="M16 18 L16 14 C16 11 28 11 28 14 L28 18"/><line x1="22" y1="24" x2="22" y2="30"/><circle cx="22" cy="24" r="2" fill="#3b82f6" opacity="0.5"/></svg></div>
+        <div class="scard-title" data-uz>O'qitish va Trening</div><div class="scard-title" data-ru>Обучение и Тренинг</div>
+        <p class="scard-desc" data-uz>Texnik xodimlaringizni boshqarish va oddiy xizmat ko'rsatish bo'yicha sertifikatlangan kurs.</p>
+        <p class="scard-desc" data-ru>Сертифицированный курс для вашего персонала по управлению и базовому обслуживанию.</p>
+        <div class="scard-tags"><span class="stag" data-uz>Sertifikat</span><span class="stag" data-ru>Сертификат</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ ABOUT ══════ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="rl">
+        <div class="sec-eyebrow about-eyebrow" data-uz>Biz haqimizda</div>
+        <div class="sec-eyebrow about-eyebrow" data-ru>О компании</div>
+        <h2 class="sec-title about-title" data-uz>ELEGAN — KIM BIZ?</h2>
+        <h2 class="sec-title about-title" data-ru>ELEGAN — КТО МЫ?</h2>
+        <p class="about-desc" data-uz>2014-yildan beri O'zbekistonda dizel generator sohasining yetakchi kompaniyasimiz. Yevropaning eng yaxshi ishlab chiqaruvchilarining rasmiy distribyutori sifatida 500 dan ortiq muvaffaqiyatli loyihani amalga oshirdik.</p>
+        <p class="about-desc" data-ru>С 2014 года — ведущая компания в сфере дизельных генераторов в Узбекистане. Как официальный дистрибьютор ведущих европейских производителей реализовали более 500 успешных проектов.</p>
+        <div class="timeline">
+          <div class="tl"><div class="tl-year">2014</div><div class="tl-text" data-uz>Kompaniya tashkil etildi. Birinchi 20 ta generator o'rnatish.</div><div class="tl-text" data-ru>Основание компании. Первые 20 установок генераторов.</div></div>
+          <div class="tl"><div class="tl-year">2017</div><div class="tl-text" data-uz>Yevropaning yetakchi brendlari bilan rasmiy distribyutorlik shartnomalari.</div><div class="tl-text" data-ru>Официальные дистрибьюторские договоры с ведущими европейскими брендами.</div></div>
+          <div class="tl"><div class="tl-year">2020</div><div class="tl-text" data-uz>Barcha viloyatlarda xizmat shoxobchalari. 24/7 rejimi joriy etildi.</div><div class="tl-text" data-ru>Сервисные филиалы во всех регионах. Введён режим 24/7.</div></div>
+          <div class="tl"><div class="tl-year">2024</div><div class="tl-text" data-uz>500+ loyiha. O'zbekistonda №1 reyting.</div><div class="tl-text" data-ru>500+ проектов. Рейтинг №1 в Узбекистане.</div></div>
+        </div>
+        <div class="counters">
+          <div class="cbox"><div class="cbox-num" data-count="500">0<em>+</em></div><div class="cbox-lbl" data-uz>Muvaffaqiyatli loyiha</div><div class="cbox-lbl" data-ru>Успешных проектов</div></div>
+          <div class="cbox"><div class="cbox-num" data-count="50">0<em>+</em></div><div class="cbox-lbl" data-uz>Malakali mutaxassis</div><div class="cbox-lbl" data-ru>Квалифицированных специалистов</div></div>
+          <div class="cbox"><div class="cbox-num">14</div><div class="cbox-lbl" data-uz>Viloyatda xizmat</div><div class="cbox-lbl" data-ru>Регионов обслуживания</div></div>
+          <div class="cbox"><div class="cbox-num" data-count="10">0<em> yil</em></div><div class="cbox-lbl" data-uz>Soha tajribasi</div><div class="cbox-lbl" data-ru>Лет опыта</div></div>
+        </div>
+      </div>
+      <div class="rr">
+        <div class="certs">
+          <div class="cert"><div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M8 14 L4 20 L8 18 L10 22 L14 14"/><path d="M16 14 L20 20 L16 18 L14 22 L10 14"/></svg></div><div><div class="cert-name">ISO 9001:2015</div><div class="cert-desc" data-uz>Sifat menejment tizimi sertifikati</div><div class="cert-desc" data-ru>Сертификат системы менеджмента качества</div></div></div>
+          <div class="cert"><div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M2 12 Q12 8 22 12"/><path d="M2 12 Q12 16 22 12"/><line x1="12" y1="4" x2="12" y2="20"/></svg></div><div><div class="cert-name">CE Certificate</div><div class="cert-desc" data-uz>Yevropa standartlari muvofiqlik</div><div class="cert-desc" data-ru>Соответствие европейским стандартам</div></div></div>
+          <div class="cert"><div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><div class="cert-name" data-uz>Energetika vazirligi litsenziyasi</div><div class="cert-name" data-ru>Лицензия Минэнерго</div><div class="cert-desc" data-uz>Rasmiy o'rnatish va xizmat huquqi</div><div class="cert-desc" data-ru>Право на официальный монтаж и сервис</div></div></div>
+          <div class="cert"><div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div><div class="cert-name" data-uz>Rasmiy Distribyutor</div><div class="cert-name" data-ru>Официальный Дистрибьютор</div><div class="cert-desc">Stamford · FG Wilson · Leroy-Somer</div></div></div>
+          <div class="cert"><div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div><div class="cert-name" data-uz>Sertifikatlangan muhandislar</div><div class="cert-name" data-ru>Сертифицированные инженеры</div><div class="cert-desc" data-uz>30+ texnik mutaxassis jamoasi</div><div class="cert-desc" data-ru>Команда 30+ технических специалистов</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ COMPARISON ══════ -->
+<section id="compare" class="bg2">
+  <div class="wrap">
+    <div class="compare-layout">
+      <div class="rl">
+        <div class="sec-eyebrow" data-uz>Nima uchun biz?</div><div class="sec-eyebrow" data-ru>Почему мы?</div>
+        <h2 class="sec-title" data-uz>ELEGAN vs BOSHQALAR</h2><h2 class="sec-title" data-ru>ELEGAN vs ДРУГИЕ</h2>
+        <p class="sec-sub" style="margin-top:20px" data-uz>Biz shunchaki generator sotmaymiz — biz ishonchli hamkor sifatida yongingizdamiz.</p>
+        <p class="sec-sub" style="margin-top:20px" data-ru>Мы не просто продаём генераторы — мы рядом как надёжный партнёр.</p>
+        <div style="margin-top:40px;display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;align-items:flex-start;gap:16px">
+            <div style="width:36px;height:36px;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div><div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px" data-uz>2 soatlik kafolatlangan chiqish</div><div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px" data-ru>Гарантированный выезд за 2 часа</div><div style="font-size:13px;font-weight:300;color:var(--gray2)" data-uz>Toshkent bo'ylab har qanday vaqtda</div><div style="font-size:13px;font-weight:300;color:var(--gray2)" data-ru>По всему Ташкенту в любое время</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:16px">
+            <div style="width:36px;height:36px;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div><div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px" data-uz>Original ehtiyot qismlar kafolati</div><div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px" data-ru>Гарантия оригинальных запчастей</div><div style="font-size:13px;font-weight:300;color:var(--gray2)" data-uz>Rasmiy distribyutor sifatida</div><div style="font-size:13px;font-weight:300;color:var(--gray2)" data-ru>Как официальный дистрибьютор</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="rr">
+        <div class="cmp-table">
+          <div class="cmp-head">
+            <div class="ch" data-uz>Xususiyat</div><div class="ch" data-ru>Характеристика</div>
+            <div class="ch us">Elegan</div>
+            <div class="ch them" data-uz>Boshqalar</div><div class="ch them" data-ru>Другие</div>
+          </div>
+          <div class="cmp-row"><div class="cc feat" data-uz>Rasmiy kafolat</div><div class="cc feat" data-ru>Официальная гарантия</div><div class="cc"><span class="chk">✓</span></div><div class="cc"><span class="crs">✗</span></div></div>
+          <div class="cmp-row"><div class="cc feat" data-uz>2 soatda xizmat</div><div class="cc feat" data-ru>Сервис за 2 часа</div><div class="cc"><span class="chk">✓</span></div><div class="cc"><span class="crs">✗</span></div></div>
+          <div class="cmp-row"><div class="cc feat" data-uz>Loyiha va montaj</div><div class="cc feat" data-ru>Проект и монтаж</div><div class="cc"><span class="chk">✓</span></div><div class="cc"><span class="crs">✗</span></div></div>
+          <div class="cmp-row"><div class="cc feat" data-uz>Original ehtiyot qismlar</div><div class="cc feat" data-ru>Оригинальные запчасти</div><div class="cc"><span class="chk">✓</span></div><div class="cc"><span class="crs">✗</span></div></div>
+          <div class="cmp-row"><div class="cc feat" data-uz>Shaxsiy menejer</div><div class="cc feat" data-ru>Персональный менеджер</div><div class="cc"><span class="chk">✓</span></div><div class="cc"><span class="crs">✗</span></div></div>
+          <div class="cmp-row"><div class="cc feat" data-uz>GSM monitoring</div><div class="cc feat" data-ru>GSM мониторинг</div><div class="cc"><span class="chk">✓</span></div><div class="cc"><span class="crs">✗</span></div></div>
+          <div class="cmp-row"><div class="cc feat" data-uz>Texnik trening</div><div class="cc feat" data-ru>Технический тренинг</div><div class="cc"><span class="chk">✓</span></div><div class="cc"><span class="crs">✗</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ PROJECTS ══════ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-eyebrow" data-uz>Loyihalar</div><div class="sec-eyebrow" data-ru>Проекты</div>
+      <h2 class="sec-title" data-uz>AMALGA OSHIRILGAN LOYIHALAR</h2><h2 class="sec-title" data-ru>РЕАЛИЗОВАННЫЕ ПРОЕКТЫ</h2>
+      <p class="sec-sub" data-uz>O'zbekiston bo'ylab muvaffaqiyatli bajarilgan loyihalardan namunalar.</p>
+      <p class="sec-sub" data-ru>Примеры успешно реализованных проектов по всему Узбекистану.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj wide p1 rv d1">
+        <div class="proj-bg"><svg viewBox="0 0 80 80" fill="none" width="140" height="140"><rect x="4" y="30" width="72" height="38" stroke="white" stroke-width="1.5"/><rect x="12" y="38" width="14" height="22" stroke="white" stroke-width="1"/><rect x="30" y="38" width="14" height="22" stroke="white" stroke-width="1"/><rect x="48" y="34" width="20" height="26" stroke="white" stroke-width="1"/><line x1="18" y1="20" x2="18" y2="30" stroke="white" stroke-width="2"/><line x1="38" y1="14" x2="38" y2="30" stroke="white" stroke-width="2"/></svg></div>
+        <div class="proj-overlay">
+          <div class="proj-tag">Industrial · 2×500 kVA</div>
+          <div class="proj-name" data-uz>Tekstil Zavodi, Namangan</div><div class="proj-name" data-ru>Текстильный завод, Наманган</div>
+          <div class="proj-meta" data-uz>2×500 kVA parallel tizim · 2023</div><div class="proj-meta" data-ru>2×500 кВА параллельная система · 2023</div>
+        </div>
+        <div class="proj-label"><div class="proj-label-name" data-uz>Tekstil Zavodi — Namangan</div><div class="proj-label-name" data-ru>Текстильный Завод — Наманган</div></div>
+      </div>
+      <div class="proj p2 rv d2">
+        <div class="proj-bg"><svg viewBox="0 0 80 80" fill="none" width="100" height="100"><rect x="16" y="20" width="48" height="48" stroke="white" stroke-width="1.5"/><rect x="24" y="28" width="12" height="14" stroke="white" stroke-width="1"/><rect x="44" y="28" width="12" height="14" stroke="white" stroke-width="1"/><rect x="30" y="48" width="20" height="20" stroke="white" stroke-width="1"/></svg></div>
+        <div class="proj-overlay">
+          <div class="proj-tag">Hotel · 200 kVA Silent</div>
+          <div class="proj-name" data-uz>5 Yulduzli Mehmonxona, Toshkent</div><div class="proj-name" data-ru>5-звёздочный Отель, Ташкент</div>
+          <div class="proj-meta">200 kVA · 2023</div>
+        </div>
+        <div class="proj-label"><div class="proj-label-name" data-uz>Grand Hotel — Toshkent</div><div class="proj-label-name" data-ru>Grand Hotel — Ташкент</div></div>
+      </div>
+      <div class="proj p3 rv d3">
+        <div class="proj-bg"><svg viewBox="0 0 80 80" fill="none" width="100" height="100"><rect x="10" y="24" width="60" height="44" stroke="white" stroke-width="1.5"/><path d="M10 40 Q40 32 70 40" stroke="white" stroke-width="1"/><rect x="22" y="44" width="10" height="18" stroke="white" stroke-width="1"/><rect x="48" y="44" width="10" height="18" stroke="white" stroke-width="1"/><path d="M28 24 L28 16 Q40 12 52 16 L52 24" stroke="white" stroke-width="1.5"/></svg></div>
+        <div class="proj-overlay">
+          <div class="proj-tag">Medical · 150 kVA</div>
+          <div class="proj-name" data-uz>Xususiy Klinika, Samarqand</div><div class="proj-name" data-ru>Частная Клиника, Самарканд</div>
+          <div class="proj-meta">150 kVA ATS · 2022</div>
+        </div>
+        <div class="proj-label"><div class="proj-label-name" data-uz>Medina Klinika — Samarqand</div><div class="proj-label-name" data-ru>Клиника Медина — Самарканд</div></div>
+      </div>
+      <div class="proj p4 rv d1">
+        <div class="proj-bg"><svg viewBox="0 0 80 80" fill="none" width="100" height="100"><rect x="8" y="28" width="64" height="40" stroke="white" stroke-width="1.5"/><line x1="8" y1="42" x2="72" y2="42" stroke="white" stroke-width="1"/><rect x="16" y="34" width="10" height="6" stroke="white" stroke-width="1"/><rect x="30" y="34" width="10" height="6" stroke="white" stroke-width="1"/><rect x="44" y="34" width="10" height="6" stroke="white" stroke-width="1"/></svg></div>
+        <div class="proj-overlay">
+          <div class="proj-tag">Retail · 3×100 kVA</div>
+          <div class="proj-name" data-uz>Savdo Markazi, Toshkent</div><div class="proj-name" data-ru>Торговый Центр, Ташкент</div>
+          <div class="proj-meta">3×100 kVA · 2024</div>
+        </div>
+        <div class="proj-label"><div class="proj-label-name" data-uz>Mega Mall — Toshkent</div><div class="proj-label-name" data-ru>Mega Mall — Ташкент</div></div>
+      </div>
+      <div class="proj wide p5 rv d2">
+        <div class="proj-bg"><svg viewBox="0 0 80 80" fill="none" width="140" height="140"><rect x="4" y="34" width="72" height="34" stroke="white" stroke-width="1.5"/><rect x="12" y="40" width="16" height="22" stroke="white" stroke-width="1"/><rect x="32" y="40" width="12" height="22" stroke="white" stroke-width="1"/><rect x="48" y="40" width="20" height="22" stroke="white" stroke-width="1"/><path d="M12 34 L20 18 L60 18 L68 34" stroke="white" stroke-width="1.5"/><line x1="4" y1="68" x2="76" y2="68" stroke="white" stroke-width="2"/></svg></div>
+        <div class="proj-overlay">
+          <div class="proj-tag">Construction · 500 kVA</div>
+          <div class="proj-name" data-uz>Qurilish Loyiha, Andijon</div><div class="proj-name" data-ru>Строительный Проект, Андижан</div>
+          <div class="proj-meta">500 kVA Industrial · 2024</div>
+        </div>
+        <div class="proj-label"><div class="proj-label-name" data-uz>Qurilish Loyiha — Andijon</div><div class="proj-label-name" data-ru>Строительный Проект — Андижан</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TIPS ══════ -->
+<section id="tips" class="bg2">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:64px">
+      <div class="sec-eyebrow" data-uz>Maslahatlar</div><div class="sec-eyebrow" data-ru>Советы</div>
+      <h2 class="sec-title" data-uz>FOYDALI MASLAHATLAR</h2><h2 class="sec-title" data-ru>ПОЛЕЗНЫЕ СОВЕТЫ</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tips-nav rl">
+        <div class="tip-nav-item on" onclick="tipSwitch(0)">
+          <div class="tip-nav-num">01</div>
+          <div class="tip-nav-title" data-uz>Generator quvvatini hisoblash</div><div class="tip-nav-title" data-ru>Расчёт мощности генератора</div>
+          <div class="tip-nav-sub" data-uz>To'g'ri tanlash qo'llanmasi</div><div class="tip-nav-sub" data-ru>Руководство по правильному выбору</div>
+        </div>
+        <div class="tip-nav-item" onclick="tipSwitch(1)">
+          <div class="tip-nav-num">02</div>
+          <div class="tip-nav-title" data-uz>ATS nima va nima uchun kerak?</div><div class="tip-nav-title" data-ru>Что такое ATS и зачем нужен?</div>
+          <div class="tip-nav-sub" data-uz>Avtomatik transfer switch</div><div class="tip-nav-sub" data-ru>Автоматический ввод резерва</div>
+        </div>
+        <div class="tip-nav-item" onclick="tipSwitch(2)">
+          <div class="tip-nav-num">03</div>
+          <div class="tip-nav-title" data-uz>Texnik xizmat jadvali</div><div class="tip-nav-title" data-ru>График технического обслуживания</div>
+          <div class="tip-nav-sub" data-uz>Generator umrini uzaytirish</div><div class="tip-nav-sub" data-ru>Продление срока службы</div>
+        </div>
+        <div class="tip-nav-item" onclick="tipSwitch(3)">
+          <div class="tip-nav-num">04</div>
+          <div class="tip-nav-title" data-uz>Silent va ochiq tip generator</div><div class="tip-nav-title" data-ru>Тихий и открытый тип</div>
+          <div class="tip-nav-sub" data-uz>Qaysi birini tanlash kerak?</div><div class="tip-nav-sub" data-ru>Какой выбрать?</div>
+        </div>
+        <div class="tip-nav-item" onclick="tipSwitch(4)">
+          <div class="tip-nav-num">05</div>
+          <div class="tip-nav-title" data-uz>Generator joylashuvini tanlash</div><div class="tip-nav-title" data-ru>Выбор места установки</div>
+          <div class="tip-nav-sub" data-uz>Xavfsizlik va havola talablari</div><div class="tip-nav-sub" data-ru>Безопасность и вентиляция</div>
+        </div>
+      </div>
+      <div class="tips-body rr">
+        <div class="tip-panel on" id="tp0"><div class="tip-big">01</div><h3 class="tip-title" data-uz>QUVVATNI HISOBLASH</h3><h3 class="tip-title" data-ru>РАСЧЁТ МОЩНОСТИ</h3><p class="tip-desc" data-uz>Noto'g'ri quvvatdagi generator — eng keng tarqalgan xato. Juda kichik bo'lsa — tez ishdan chiqadi, juda katta bo'lsa — yoqilg'i isrof bo'ladi.</p><p class="tip-desc" data-ru>Неправильная мощность — самая распространённая ошибка. Слишком малый — быстро выйдет из строя, слишком большой — пустой расход топлива.</p><ul class="tip-checks"><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Barcha elektr qurilmalar quvvatini yig'ing (Vatt)</span><span data-ru>Суммируйте мощность всех электроприборов (Ватт)</span></li><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Motorli qurilmalar uchun ×3 koeffitsient qo'llang</span><span data-ru>Для моторных приборов применяйте коэффициент ×3</span></li><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Yig'indi quvvatni 1.25 ga ko'paytiring (zaxira)</span><span data-ru>Умножьте сумму на 1.25 (резерв)</span></li><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>kVA ga o'tkazing: kVA = kW ÷ 0.8</span><span data-ru>Переведите в кВА: кВА = кВт ÷ 0.8</span></li></ul></div>
+        <div class="tip-panel" id="tp1"><div class="tip-big">02</div><h3 class="tip-title" data-uz>ATS — AVTOMATIK TRANSFER</h3><h3 class="tip-title" data-ru>ATS — АВТОВВОД РЕЗЕРВА</h3><p class="tip-desc" data-uz>ATS — elektr uzilganda generatorni avtomatik ishga tushiruvchi panel. Inson aralashuvisiz 3–5 soniyada quvvat tiklanadi.</p><p class="tip-desc" data-ru>ATS — панель автоматического запуска генератора при отключении электричества. Без участия человека — 3–5 секунд.</p><ul class="tip-checks"><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Elektr tarmog'ini uzluksiz kuzatib turadi</span><span data-ru>Непрерывно мониторит электросеть</span></li><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Uzilishda generator avtomatik ishga tushadi</span><span data-ru>При отключении генератор запускается автоматически</span></li><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Asosiy quvvat kelganda avtomatik o'chadi</span><span data-ru>При восстановлении питания — автоотключение</span></li></ul></div>
+        <div class="tip-panel" id="tp2"><div class="tip-big">03</div><h3 class="tip-title" data-uz>TEXNIK XIZMAT JADVALI</h3><h3 class="tip-title" data-ru>ГРАФИК ОБСЛУЖИВАНИЯ</h3><p class="tip-desc" data-uz>Muntazam TO generator umrini 2 barobar uzaytiradi va katta ta'mirlash xarajatlaridan saqlaydi.</p><p class="tip-desc" data-ru>Регулярное ТО удваивает срок службы и защищает от дорогостоящего ремонта.</p><ul class="tip-checks"><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Har 250 soatda: moy va filtr almashtirish</span><span data-ru>Каждые 250 часов: замена масла и фильтров</span></li><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Har 500 soatda: havo filtri, tasmalar</span><span data-ru>Каждые 500 часов: воздушный фильтр, ремни</span></li><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Har yil: to'liq diagnostika va profilaktika</span><span data-ru>Ежегодно: полная диагностика и профилактика</span></li></ul></div>
+        <div class="tip-panel" id="tp3"><div class="tip-big">04</div><h3 class="tip-title" data-uz>SILENT VA OCHIQ TIP</h3><h3 class="tip-title" data-ru>ТИХИЙ И ОТКРЫТЫЙ</h3><p class="tip-desc" data-uz>Silent generatorlar akustik izolyatsiyali kabinaga ega. Shahar ichida, ofis va mehmonxonalarda zarur.</p><p class="tip-desc" data-ru>Тихие генераторы имеют кожух со звукоизоляцией. Необходимы в городе, офисах и отелях.</p><ul class="tip-checks"><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Silent: 60–70 dB vs Ochiq: 90–100 dB</span><span data-ru>Silent: 60–70 дБ vs Открытый: 90–100 дБ</span></li><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Silent narxi 20–30% qimmatroq</span><span data-ru>Silent дороже на 20–30%</span></li><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Sanoat hududida ochiq tip yetarli</span><span data-ru>В промзоне открытого типа достаточно</span></li></ul></div>
+        <div class="tip-panel" id="tp4"><div class="tip-big">05</div><h3 class="tip-title" data-uz>JOYLASHUVNI TANLASH</h3><h3 class="tip-title" data-ru>ВЫБОР МЕСТА</h3><p class="tip-desc" data-uz>Generator o'rnatish joyi uning ishlash muddati va xavfsizligiga bevosita ta'sir qiladi.</p><p class="tip-desc" data-ru>Место установки напрямую влияет на срок службы и безопасность генератора.</p><ul class="tip-checks"><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Yetarli havo oqimi (havola) ta'minlansin</span><span data-ru>Обеспечьте достаточную вентиляцию</span></li><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Atrofda kamida 1 metr bo'sh joy</span><span data-ru>Минимум 1 метр свободного пространства</span></li><li><div class="tick"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><span data-uz>Yonuvchan materiallardan 3 metr uzoqlikda</span><span data-ru>3 метра от горючих материалов</span></li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ REVIEWS ══════ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-eyebrow" data-uz>Mijozlar fikri</div><div class="sec-eyebrow" data-ru>Мнения клиентов</div>
+      <h2 class="sec-title" data-uz>MIJOZLARIMIZ NIMA DEYDI</h2><h2 class="sec-title" data-ru>ЧТО ГОВОРЯТ КЛИЕНТЫ</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rcard rv d1"><div class="rstars">★★★★★</div><p class="rtext" data-uz>«Generator Elegan bilan ishlash chinakam professional yondashuv. O'rnatishdan so'ng 2 soatlik bepul trening ham o'tkazildi. 2 yildan beri hech qanday muammo yo'q.»</p><p class="rtext" data-ru>«Работать с Generator Elegan — настоящий профессиональный подход. После монтажа провели 2-часовой бесплатный тренинг. Уже 2 года — ни одной проблемы.»</p><div class="rsep"></div><div class="rperson"><div class="rava">AK</div><div><div class="rname">Alisher Karimov</div><div class="rrole" data-uz>Zavod direktori · Namangan</div><div class="rrole" data-ru>Директор завода · Наманган</div></div></div></div>
+      <div class="rcard rv d2"><div class="rstars">★★★★★</div><p class="rtext" data-uz>«Mehmonxonamizda elektr uzilganda generator 4 soniyada ishga tushdi. Mehmonlar hech narsani sezishmadi. Har oyda texnik xizmat keladi — juda yaxshi.»</p><p class="rtext" data-ru>«В нашем отеле при отключении генератор запустился за 4 секунды. Гости ничего не заметили. Каждый месяц приезжает сервис — отлично.»</p><div class="rsep"></div><div class="rperson"><div class="rava">GM</div><div><div class="rname">Gulnora Mirzayeva</div><div class="rrole" data-uz>Mehmonxona menejeri · Toshkent</div><div class="rrole" data-ru>Менеджер отеля · Ташкент</div></div></div></div>
+      <div class="rcard rv d3"><div class="rstars">★★★★★</div><p class="rtext" data-uz>«15 yillik elektrik mutaxassis sifatida aytaman: Generator Elegan mahsulotlari va montaj sifati sanoatdagi eng yuqori standartlarga to'liq javob beradi.»</p><p class="rtext" data-ru>«Как электрик с 15-летним опытом говорю: продукция и качество монтажа Generator Elegan полностью соответствуют высшим отраслевым стандартам.»</p><div class="rsep"></div><div class="rperson"><div class="rava">SU</div><div><div class="rname">Sanjar Umarov</div><div class="rrole" data-uz>Bosh elektrik muhandis · Samarqand</div><div class="rrole" data-ru>Главный инженер-электрик · Самарканд</div></div></div></div>
+    </div>
+    <div class="ticker-wrap">
+      <div class="ticker-inner" id="tickInner">
+        <span class="tick-item"><strong data-uz>500+</strong><span data-uz>muvaffaqiyatli loyiha</span><strong data-ru>500+</strong><span data-ru>успешных проектов</span></span><span class="tick-divider"></span>
+        <span class="tick-item"><strong>ISO 9001</strong><span data-uz> sertifikatlangan</span><span data-ru> сертифицирован</span></span><span class="tick-divider"></span>
+        <span class="tick-item"><strong data-uz>10+ yil</strong><strong data-ru>10+ лет</strong><span data-uz> tajriba</span><span data-ru> опыта</span></span><span class="tick-divider"></span>
+        <span class="tick-item"><strong>24/7</strong><span data-uz> texnik xizmat</span><span data-ru> техсервис</span></span><span class="tick-divider"></span>
+        <span class="tick-item"><strong data-uz>2 soat</strong><strong data-ru>2 часа</strong><span data-uz> ichida chiqish</span><span data-ru> выезд</span></span><span class="tick-divider"></span>
+        <span class="tick-item"><strong data-uz>14 viloyat</strong><strong data-ru>14 регионов</strong><span data-uz> bo'ylab xizmat</span><span data-ru> обслуживания</span></span><span class="tick-divider"></span>
+        <!-- duplicate -->
+        <span class="tick-item"><strong data-uz>500+</strong><span data-uz>muvaffaqiyatli loyiha</span><strong data-ru>500+</strong><span data-ru>успешных проектов</span></span><span class="tick-divider"></span>
+        <span class="tick-item"><strong>ISO 9001</strong><span data-uz> sertifikatlangan</span><span data-ru> сертифицирован</span></span><span class="tick-divider"></span>
+        <span class="tick-item"><strong data-uz>10+ yil</strong><strong data-ru>10+ лет</strong><span data-uz> tajriba</span><span data-ru> опыта</span></span><span class="tick-divider"></span>
+        <span class="tick-item"><strong>24/7</strong><span data-uz> texnik xizmat</span><span data-ru> техсервис</span></span><span class="tick-divider"></span>
+        <span class="tick-item"><strong data-uz>2 soat</strong><strong data-ru>2 часа</strong><span data-uz> ichida chiqish</span><span data-ru> выезд</span></span><span class="tick-divider"></span>
+        <span class="tick-item"><strong data-uz>14 viloyat</strong><strong data-ru>14 регионов</strong><span data-uz> bo'ylab xizmat</span><span data-ru> обслуживания</span></span><span class="tick-divider"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CONTACT ══════ -->
+<section id="contact" class="bg2">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="c-info rl">
+        <div class="sec-eyebrow" data-uz>Aloqa</div><div class="sec-eyebrow" data-ru>Контакты</div>
+        <h2 class="sec-title" data-uz>BEPUL MASLAHAT OLING</h2><h2 class="sec-title" data-ru>ПОЛУЧИТЕ БЕСПЛАТНУЮ КОНСУЛЬТАЦИЮ</h2>
+        <p class="sec-sub" style="margin-top:16px" data-uz>Mutaxassisimiz 30 daqiqa ichida sizning ehtiyojingizga mos eng yaxshi yechimni topishga yordam beradi.</p>
+        <p class="sec-sub" style="margin-top:16px" data-ru>Наш специалист за 30 минут поможет найти оптимальное решение для ваших потребностей.</p>
+        <div class="c-points">
+          <div class="cpt"><div class="cpt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5" width="18" height="18"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.07 9.8a2 2 0 011.72-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 14.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="cpt-label" data-uz>Telefon</div><div class="cpt-label" data-ru>Телефон</div><div class="cpt-val">+998 71 200 00 00</div></div></div>
+          <div class="cpt"><div class="cpt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5" width="18" height="18"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><div class="cpt-label">Telegram</div><div class="cpt-val">@generator_elegan</div></div></div>
+          <div class="cpt"><div class="cpt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cpt-label">Email</div><div class="cpt-val">info@elegan.uz</div></div></div>
+          <div class="cpt"><div class="cpt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5" width="18" height="18"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="cpt-label" data-uz>Manzil</div><div class="cpt-label" data-ru>Адрес</div><div class="cpt-val" data-uz>Toshkent sh., Chilonzor t., 1-uy</div><div class="cpt-val" data-ru>г. Ташкент, Чиланзар, д. 1</div></div></div>
+        </div>
+        <!-- Google Maps embed -->
+        <div class="map-wrap">
+          <iframe class="map-inner" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.4!2d69.2401!3d41.2995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDE3JzU4LjIiTiA2OcKwMTQnMjQuNCJF!5e0!3m2!1suz!2suz!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0"></iframe>
+        </div>
+        <div class="tg-cta">
+          <div class="tg-title" data-uz>Tez javob kerakmi?</div><div class="tg-title" data-ru>Нужен быстрый ответ?</div>
+          <div class="tg-sub" data-uz>Telegramda yozing — 15 daqiqa ichida javob</div><div class="tg-sub" data-ru>Напишите в Telegram — ответ за 15 минут</div>
+          <a href="#" class="tg-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <span data-uz>Telegram da yozish</span><span data-ru>Написать в Telegram</span>
+          </a>
+        </div>
+      </div>
+      <div class="rr">
+        <div class="c-form">
+          <div class="form-title" data-uz>ARIZA QOLDIRING</div><div class="form-title" data-ru>ОСТАВИТЬ ЗАЯВКУ</div>
+          <div class="f2">
+            <div class="fg"><label data-uz>Ism Familiya</label><label data-ru>Имя Фамилия</label><input type="text" placeholder="Karimov Bobur"></div>
+            <div class="fg"><label data-uz>Telefon raqami</label><label data-ru>Номер телефона</label><input type="tel" placeholder="+998 90 000 00 00"></div>
+          </div>
+          <div class="fg"><label data-uz>Kompaniya / Tashkilot</label><label data-ru>Компания / Организация</label><input type="text" data-uz placeholder="MChJ, AJ yoki shaxsiy"><input type="text" data-ru placeholder="ООО, АО или физлицо"></div>
+          <div class="fg"><label data-uz>Kerakli generator quvvati</label><label data-ru>Нужная мощность генератора</label>
+            <select>
+              <option data-uz>Quvvatni tanlang...</option><option data-ru>Выберите мощность...</option>
+              <option>10–50 kVA</option><option>50–200 kVA</option>
+              <option>200–500 kVA</option><option>500–2000 kVA</option>
+              <option data-uz>Bilmayman, maslahat kerak</option><option data-ru>Не знаю, нужна консультация</option>
+            </select>
+          </div>
+          <div class="fg"><label data-uz>Xizmat turi</label><label data-ru>Тип услуги</label>
+            <select>
+              <option data-uz>Sotib olish</option><option data-ru>Покупка</option>
+              <option data-uz>O'rnatish</option><option data-ru>Монтаж</option>
+              <option data-uz>Texnik xizmat</option><option data-ru>Техобслуживание</option>
+              <option data-uz>Favqulodda ta'mirlash</option><option data-ru>Аварийный ремонт</option>
+            </select>
+          </div>
+          <div class="fg"><label data-uz>Qo'shimcha ma'lumot</label><label data-ru>Дополнительная информация</label><textarea data-uz placeholder="Loyiha, manzil yoki boshqa ma'lumot..."></textarea><textarea data-ru placeholder="Проект, адрес или другая информация..."></textarea></div>
+          <button class="f-submit" id="fs1" data-uz>ARIZA YUBORISH</button>
+          <button class="f-submit" id="fs2" data-ru>ОТПРАВИТЬ ЗАЯВКУ</button>
+          <p class="f-note" data-uz>Yuborish orqali shaxsiy ma'lumotlarni qayta ishlashga rozilik berasiz</p>
+          <p class="f-note" data-ru>Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <svg width="160" height="44" viewBox="0 0 220 52" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 36 Q28 8 72 20 Q96 28 108 34" stroke="#2563eb" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M10 42 Q38 54 82 46 Q110 40 128 34" stroke="#1a5fb4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <text x="48" y="40" font-family="Syne,sans-serif" font-size="26" font-weight="800" fill="#ffffff" letter-spacing="-1">ELE</text>
+          <text x="106" y="40" font-family="Syne,sans-serif" font-size="26" font-weight="400" fill="#7b90ad" letter-spacing="-1">GAN</text>
+        </svg>
+        <p class="foot-tagline" data-uz>O'zbekistonda dizel generator sohasining ishonchli hamkori. 2014-yildan buyon.</p>
+        <p class="foot-tagline" data-ru>Надёжный партнёр в сфере дизельных генераторов в Узбекистане. С 2014 года.</p>
+        <div class="foot-social">
+          <a class="soc" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" width="15" height="15"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-linecap="round" stroke-width="2"/></svg></a>
+          <a class="soc" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" width="15" height="15"><path d="M21 2H3v16h5v4l4-4h5l4-4V2z"/></svg></a>
+          <a class="soc" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" width="15" height="15"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a class="soc" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" width="15" height="15"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title" data-uz>Mahsulotlar</div><div class="foot-col-title" data-ru>Продукты</div>
+        <ul class="foot-links">
+          <li><a href="#products" data-uz>10–50 kVA seriyasi</a><a href="#products" data-ru>Серия 10–50 кВА</a></li>
+          <li><a href="#products" data-uz>50–200 kVA seriyasi</a><a href="#products" data-ru>Серия 50–200 кВА</a></li>
+          <li><a href="#products" data-uz>200–2000 kVA seriyasi</a><a href="#products" data-ru>Серия 200–2000 кВА</a></li>
+          <li><a href="#products" data-uz>Silent seriya</a><a href="#products" data-ru>Silent серия</a></li>
+          <li><a href="#products" data-uz>Ko'chma generatorlar</a><a href="#products" data-ru>Мобильные генераторы</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-title" data-uz>Xizmatlar</div><div class="foot-col-title" data-ru>Услуги</div>
+        <ul class="foot-links">
+          <li><a href="#services" data-uz>Texnik maslahat</a><a href="#services" data-ru>Консультация</a></li>
+          <li><a href="#services" data-uz>Loyihalash va montaj</a><a href="#services" data-ru>Проектирование и монтаж</a></li>
+          <li><a href="#services" data-uz>Texnik xizmat</a><a href="#services" data-ru>Техобслуживание</a></li>
+          <li><a href="#services" data-uz>Favqulodda xizmat</a><a href="#services" data-ru>Аварийный выезд</a></li>
+          <li><a href="#services" data-uz>GSM monitoring</a><a href="#services" data-ru>GSM мониторинг</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-title" data-uz>Kompaniya</div><div class="foot-col-title" data-ru>Компания</div>
+        <ul class="foot-links">
+          <li><a href="#about" data-uz>Biz haqimizda</a><a href="#about" data-ru>О нас</a></li>
+          <li><a href="#projects" data-uz>Loyihalar</a><a href="#projects" data-ru>Проекты</a></li>
+          <li><a href="#tips" data-uz>Maslahatlar</a><a href="#tips" data-ru>Советы</a></li>
+          <li><a href="#reviews" data-uz>Sharhlar</a><a href="#reviews" data-ru>Отзывы</a></li>
+          <li><a href="#contact" data-uz>Aloqa</a><a href="#contact" data-ru>Контакты</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-copy" data-uz>© 2024 Generator Elegan. Barcha huquqlar himoyalangan.</div>
+      <div class="foot-copy" data-ru>© 2024 Generator Elegan. Все права защищены.</div>
+      <div class="foot-legal">
+        <a href="#" data-uz>Maxfiylik siyosati</a><a href="#" data-ru>Политика конф.</a>
+        <a href="#" data-uz>Foydalanish shartlari</a><a href="#" data-ru>Условия использования</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── INTRO
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('intro').classList.add('hide'), 2200);
+});
+
+// ── LANG
+function setLang(l) {
+  document.querySelectorAll('[data-uz]').forEach(el => {
+    const tag = el.tagName;
+    el.style.display = l === 'uz' ? (tag === 'SPAN' || tag === 'A' || tag === 'STRONG' ? 'inline' : 'block') : 'none';
+  });
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    const tag = el.tagName;
+    el.style.display = l === 'ru' ? (tag === 'SPAN' || tag === 'A' || tag === 'STRONG' ? 'inline' : 'block') : 'none';
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.textContent.toLowerCase() === l));
+  document.documentElement.lang = l;
+}
+setLang('uz');
+
+// ── NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', scrollY > 60);
+});
+
+// ── SCROLL REVEAL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.07 });
+document.querySelectorAll('.rv,.rl,.rr').forEach(el => obs.observe(el));
+
+// ── COUNTER ANIMATION
+function animateCount(el) {
+  const target = parseInt(el.dataset.count);
+  if (!target) return;
+  const suffix = el.innerHTML.match(/<em>(.*?)<\/em>/)?.[1] || '';
+  let start = 0;
+  const dur = 1800;
+  const step = dur / target;
+  const timer = setInterval(() => {
+    start += Math.ceil(target / 60);
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.innerHTML = start + `<em>${suffix}</em>`;
+  }, step);
+}
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.counted) {
+      e.target.dataset.counted = '1';
+      animateCount(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+// ── PRODUCT FILTER
+function filtProd(btn, cat) {
+  document.querySelectorAll('.f').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll(`.f[onclick="filtProd(this,'${cat}')"]`).forEach(b => b.classList.add('on'));
+  document.querySelectorAll('.pcard').forEach(card => {
+    const cats = card.dataset.cat || '';
+    card.style.display = (cat === 'all' || cats.includes(cat)) ? 'flex' : 'none';
+  });
+}
+
+// ── TIPS
+function tipSwitch(i) {
+  document.querySelectorAll('.tip-panel').forEach((p, j) => p.classList.toggle('on', j === i));
+  document.querySelectorAll('.tip-nav-item').forEach((n, j) => n.classList.toggle('on', j === i));
+}
+
+// ── FORM SUBMIT
+[document.getElementById('fs1'), document.getElementById('fs2')].forEach(btn => {
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    const lang = document.querySelector('.lang-btn.on').textContent.toLowerCase();
+    const orig = this.textContent;
+    this.textContent = lang === 'uz' ? '✓  YUBORILDI!' : '✓  ОТПРАВЛЕНО!';
+    this.style.background = '#16a34a';
+    setTimeout(() => { this.textContent = orig; this.style.background = ''; }, 3000);
+  });
+});
+</script>
+</body>
+</html>
